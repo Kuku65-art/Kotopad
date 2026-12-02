@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://id3rt8ln0vvp"
+path="res://.godot/imported/звук восстановления игры.mp3-2f301cc9f9ad63340e535d91ce0cfa8f.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/звук восстановления игры.mp3"
+dest_files=["res://.godot/imported/звук восстановления игры.mp3-2f301cc9f9ad63340e535d91ce0cfa8f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ctbx66lmxb0pf"]
+
+[node name="Menu" type="Control" unique_id=276668716]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Start button" type="Button" parent="." unique_id=1531666454]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 33.0
+offset_right = 228.0
+offset_bottom = 77.0
+text = "Начать игру"
+
+[node name="Exit button" type="Button" parent="." unique_id=1621963795]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "До скорой встречи!"

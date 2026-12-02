@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b4qami5fh6e7w"]
+
+[ext_resource type="Script" uid="uid://dhwcyaja8n2jk" path="res://scripts/cat.gd" id="1_myi5k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e53ov"]
+size = Vector2(31, 51)
+
+[node name="Area2D" type="Area2D" unique_id=1904531055 groups=["cats"]]
+position = Vector2(6, -4)
+script = ExtResource("1_myi5k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=596440448]
+scale = Vector2(0.23, 0.23)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=273441019]
+visible = false
+position = Vector2(14.175701, -7.531105)
+scale = Vector2(1.0804859, 0.8995262)
+polygon = PackedVector2Array(-162.12679, 26.159447, -163.05229, -38.31895, -125.10639, -37.207253, -124.500275, 27.499817)
+uv = PackedVector2Array(-174.00027, 39.49981, -176.12628, -50.56118, -115.000275, -52.00019, -114.000275, 36.49981)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=253239320]
+position = Vector2(-30, 5)
+shape = SubResource("RectangleShape2D_e53ov")

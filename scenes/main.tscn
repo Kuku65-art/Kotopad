@@ -1,0 +1,411 @@
+[gd_scene format=3 uid="uid://clfl7phwybq1g"]
+
+[ext_resource type="Script" uid="uid://b64frvht2aliu" path="res://scripts/character_body_2d.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://c0nlcn7uwqftn" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://b4qami5fh6e7w" path="res://scenes/cat.tscn" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://ccijxnbpxs6y4" path="res://assets/character/Пиксельный пейзаж с цветами.png" id="3_trceg"]
+[ext_resource type="FontFile" uid="uid://cewd21pbsxrl5" path="res://assets/character/PixelifySans-Bold.ttf" id="5_85g3d"]
+[ext_resource type="FontFile" uid="uid://c7wuvbp764jbh" path="res://assets/character/PixelifySans-Medium.ttf" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://bvg7ies1cfnbf" path="res://assets/character/играть кнопка.png" id="5_tefeu"]
+[ext_resource type="Texture2D" uid="uid://cr3flpj1vcvf5" path="res://assets/character/плашка для вопросов.png" id="6_choun"]
+[ext_resource type="Texture2D" uid="uid://bl5xmlygbpaxj" path="res://assets/character/кнопка паузы.png" id="7_o6xl0"]
+[ext_resource type="FontFile" uid="uid://hr7gejy3m4yd" path="res://assets/character/HomeVideo-Regular.ttf" id="8_trceg"]
+[ext_resource type="Texture2D" uid="uid://bo77kq1d6fdvh" path="res://assets/character/плашка завершения.png" id="9_choun"]
+[ext_resource type="Script" uid="uid://yci6ip7wivq2" path="res://scripts/clouds.gd" id="11_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://07g16ls743ex" path="res://assets/character/облака цельные.png" id="12_eb6dy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e53ov"]
+size = Vector2(63, 49)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78arv"]
+size = Vector2(58, 36)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bqp8h"]
+texture = ExtResource("6_choun")
+
+[sub_resource type="SystemFont" id="SystemFont_choun"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tefeu"]
+texture = ExtResource("5_tefeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85g3d"]
+texture = ExtResource("5_tefeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tipki"]
+texture = ExtResource("5_tefeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j0auc"]
+texture = ExtResource("9_choun")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eb6dy"]
+texture = ExtResource("7_o6xl0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_trceg"]
+texture = ExtResource("7_o6xl0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a8y0u"]
+texture = ExtResource("7_o6xl0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_muem4"]
+texture = ExtResource("6_choun")
+
+[node name="Main" type="Node2D" unique_id=1884892269]
+script = ExtResource("1_sugp2")
+cat_scene = ExtResource("2_0wfyh")
+
+[node name="Back" type="Sprite2D" parent="." unique_id=568172968]
+position = Vector2(720.00006, 515.00006)
+scale = Vector2(0.99861115, 1.0462964)
+
+[node name="Cat" parent="." unique_id=1904531055 instance=ExtResource("2_0wfyh")]
+position = Vector2(-46, 67)
+
+[node name="Untitled11042026100330(1)" type="Sprite2D" parent="." unique_id=1950664613]
+position = Vector2(719.5, 539)
+scale = Vector2(0.96772027, 1.0170132)
+texture = ExtResource("3_trceg")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1530642388]
+script = ExtResource("1_o5qli")
+
+[node name="CatchArea" type="Area2D" parent="CharacterBody2D" unique_id=327343894]
+position = Vector2(-551, -442)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/CatchArea" unique_id=1968086124]
+position = Vector2(614, 1355)
+shape = SubResource("RectangleShape2D_e53ov")
+debug_color = Color(0.33400556, 0.567798, 0.7000148, 0.41960785)
+
+[node name="Polygon2D" type="Polygon2D" parent="CharacterBody2D" unique_id=1347228383]
+visible = false
+position = Vector2(-2, 868)
+color = Color(1.3403999, 0.11701517, 1.3285768, 1)
+polygon = PackedVector2Array(-45, 86, -40, -33, 48, -30, 49, 87, 0, 103)
+uv = PackedVector2Array(7, -1.5, 74.5, -1.5, 74.5, 58, 6.5, 58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=746072777]
+position = Vector2(65, 881)
+shape = SubResource("RectangleShape2D_78arv")
+
+[node name="CharacterSprite" type="Sprite2D" parent="CharacterBody2D" unique_id=451731139]
+position = Vector2(63.999996, 898)
+scale = Vector2(0.55, 0.55)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1115692527]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1934128805]
+offset_left = 238.0
+offset_top = 53.0
+offset_right = 317.0
+offset_bottom = 82.0
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 27
+text = "СЧЁТ:0"
+
+[node name="BestScoreLabel" type="Label" parent="CanvasLayer" unique_id=907101669]
+offset_left = 61.0
+offset_top = 53.0
+offset_right = 156.0
+offset_bottom = 85.0
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 27
+text = "PEKOРД:0"
+
+[node name="HeartsContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=176866476]
+offset_left = 377.0
+offset_top = 40.0
+offset_right = 481.0
+offset_bottom = 97.0
+
+[node name="Heart1" type="Label" parent="CanvasLayer/HeartsContainer" unique_id=630845359]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 23
+text = "❤️"
+
+[node name="Heart2" type="Label" parent="CanvasLayer/HeartsContainer" unique_id=1829730741]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 23
+text = "❤️"
+
+[node name="Heart3" type="Label" parent="CanvasLayer/HeartsContainer" unique_id=1234046543]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 23
+text = "❤️"
+
+[node name="QuizPanel" type="Panel" parent="CanvasLayer" unique_id=653078818]
+anchors_preset = -1
+anchor_left = 0.37300003
+anchor_top = 0.284
+anchor_right = 0.61
+anchor_bottom = 0.5
+offset_left = -311.12006
+offset_top = -136.92001
+offset_right = -652.4
+offset_bottom = -370.2
+
+[node name="Label" type="Label" parent="CanvasLayer/QuizPanel" unique_id=1967458231]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 107.20001
+offset_right = 740.0
+offset_bottom = 427.2
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_bqp8h")
+
+[node name="QuestionLabel" type="Label" parent="CanvasLayer/QuizPanel" unique_id=615764773]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 14.577001
+anchor_top = 8.375
+anchor_right = 14.577001
+anchor_bottom = 8.375
+offset_left = 320.0
+offset_top = 193.20001
+offset_right = 671.0
+offset_bottom = 230.20001
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 23
+text = "Сколько будет 3+2?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnswerButton1" type="Button" parent="CanvasLayer/QuizPanel" unique_id=780780711]
+layout_mode = 0
+offset_left = 381.0
+offset_top = 285.2
+offset_right = 410.0
+offset_bottom = 331.2
+theme_override_colors/font_color = Color(0.99607843, 0.99607843, 0.99215686, 1)
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 22
+text = "4"
+
+[node name="AnswerButton2" type="Button" parent="CanvasLayer/QuizPanel" unique_id=1147428102]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 286.2
+offset_right = 513.0
+offset_bottom = 333.2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 22
+text = "7"
+
+[node name="AnswerButton3" type="Button" parent="CanvasLayer/QuizPanel" unique_id=1255545048]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.171
+anchor_bottom = 1.228
+offset_left = 580.0
+offset_top = 286.2
+offset_right = 611.99994
+offset_bottom = 333.2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_trceg")
+theme_override_font_sizes/font_size = 22
+text = "9"
+
+[node name="MainMenu" type="Control" parent="CanvasLayer" unique_id=758252517]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/MainMenu" unique_id=390823003]
+layout_mode = 0
+offset_left = -77.0
+offset_top = -122.0
+offset_right = 144.0
+offset_bottom = -62.0
+theme_override_colors/font_outline_color = Color(0.4132136, 0.4314321, 0.21624377, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 50
+text = "котопад"
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/MainMenu" unique_id=328721885]
+layout_mode = 0
+offset_left = -82.0
+offset_top = -87.0
+offset_right = 154.0
+offset_bottom = 49.0
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("SystemFont_choun")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_tefeu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_85g3d")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tipki")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/MainMenu/PlayButton" unique_id=224057267]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 44.999985
+offset_right = 157.0
+offset_bottom = 72.999985
+theme_override_colors/font_outline_color = Color(0.57064563, 0.5947979, 0.3397143, 1)
+theme_override_constants/line_spacing = 3
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 22
+text = "ИГРАТЬ"
+
+[node name="GameOverPanel" type="Panel" parent="CanvasLayer" unique_id=704656368]
+visible = false
+custom_minimum_size = Vector2(400, 250)
+offset_left = 491.0
+offset_top = 337.0
+offset_right = 982.0
+offset_bottom = 647.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_j0auc")
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer/GameOverPanel" unique_id=1361850327]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 108.0
+offset_right = 399.0
+offset_bottom = 153.0
+scale = Vector2(0.83067626, 0.8580525)
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 35
+text = "ИГРА OKOНЧЕНА"
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverPanel" unique_id=1289881647]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 157.0
+offset_right = 295.0
+offset_bottom = 198.0
+theme_override_colors/font_color = Color(0.95596343, 0.9559633, 0.95596343, 1)
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 21
+text = "Заново"
+
+[node name="PauseButton" type="Button" parent="CanvasLayer" unique_id=2093828802]
+process_mode = 3
+offset_left = 1256.0
+offset_top = 43.0
+offset_right = 1385.0
+offset_bottom = 154.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_eb6dy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_trceg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a8y0u")
+
+[node name="PausePanel" type="Panel" parent="CanvasLayer" unique_id=2138123694]
+process_mode = 2
+visible = false
+offset_left = 498.0
+offset_top = 265.0
+offset_right = 958.0
+offset_bottom = 612.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_muem4")
+
+[node name="ResumeButton" type="Button" parent="CanvasLayer/PausePanel" unique_id=1360306870]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 222.0
+offset_right = 374.0
+offset_bottom = 260.0
+theme_override_colors/font_color = Color(0.9542096, 0.95420974, 0.9542095, 1)
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 20
+text = "возобновить игру"
+
+[node name="MusicButton" type="Button" parent="CanvasLayer/PausePanel" unique_id=797099705]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 77.0
+offset_right = 333.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(0.9542096, 0.95420974, 0.9542095, 1)
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 21
+text = "3апуск Музыки"
+
+[node name="MenuButton" type="Button" parent="CanvasLayer/PausePanel" unique_id=1495770533]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.113000005
+anchor_top = 0.62200004
+anchor_right = 0.113000005
+anchor_bottom = 0.62200004
+offset_left = 23.020027
+offset_top = 6.165985
+offset_right = 94.02003
+offset_bottom = 44.165985
+theme_override_colors/font_color = Color(0.9542096, 0.95420974, 0.9542095, 1)
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 20
+text = "меню"
+
+[node name="PreviousMusicButton" type="Button" parent="CanvasLayer/PausePanel" unique_id=887363495]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 88.0
+offset_right = 98.0
+offset_bottom = 125.0
+theme_override_colors/font_color = Color(0.9542096, 0.95420974, 0.9542095, 1)
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 19
+text = "<"
+
+[node name="NextMusicButton" type="Button" parent="CanvasLayer/PausePanel" unique_id=1825456850]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.006
+offset_left = 350.0
+offset_top = 88.0
+offset_right = 382.312
+offset_bottom = 125.0
+theme_override_colors/font_color = Color(0.9542096, 0.95420974, 0.9542095, 1)
+theme_override_fonts/font = ExtResource("5_85g3d")
+theme_override_font_sizes/font_size = 19
+text = ">"
+
+[node name="MusicVolumeSlider" type="HSlider" parent="CanvasLayer/PausePanel" unique_id=1521381582]
+modulate = Color(1.1631932, 1.1631932, 1.1631932, 1)
+layout_mode = 0
+offset_left = 130.0
+offset_top = 159.0
+offset_right = 322.0
+offset_bottom = 183.0
+value = 50.0
+
+[node name="CatSpawnTimer" type="Timer" parent="." unique_id=975682182]
+wait_time = 1.5
+
+[node name="Clouds" type="Node2D" parent="." unique_id=10984392]
+script = ExtResource("11_eb6dy")
+
+[node name="CloudStrip1" type="Sprite2D" parent="Clouds" unique_id=1817047603]
+position = Vector2(666.469, 297.43164)
+scale = Vector2(2.26672, 1.9804688)
+texture = ExtResource("12_eb6dy")
+
+[node name="CloudStrip2" type="Sprite2D" parent="Clouds" unique_id=2146470803]
+position = Vector2(-945.181, 297.43164)
+scale = Vector2(2.26672, 1.9804688)
+texture = ExtResource("12_eb6dy")
+
+[connection signal="area_entered" from="CharacterBody2D/CatchArea" to="CharacterBody2D" method="_on_catch_area_area_entered"]
+[connection signal="pressed" from="CanvasLayer/MainMenu/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameOverPanel/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PausePanel/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PausePanel/MusicButton" to="." method="_on_music_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PausePanel/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="timeout" from="CatSpawnTimer" to="." method="_on_cat_spawn_timer_timeout"]
